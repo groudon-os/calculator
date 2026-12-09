@@ -6,8 +6,8 @@
     display: flex;
     direction: column;
     grow: 1;
-    padding: 8pt 10pt 10pt 10pt;
-    gap: 8pt;
+    padding: 6pt 10pt 8pt 10pt;
+    gap: 6pt;
 }
 
 .between {
@@ -17,12 +17,14 @@
 /* ---- Expression History Tape ---- */
 
 .history-tape {
-    min-height: 44pt;
-    max-height: 76pt;
+    height: 46pt;
+    min-height: 46pt;
+    grow: 1;
+    shrink: 1;
     background: @sidebar-bg;
     border: 1pt @border-subtle;
     border-radius: 5pt;
-    padding: 4pt 6pt;
+    padding: 3pt 6pt;
 }
 
 .history-list {
@@ -37,7 +39,7 @@
 }
 
 .history-row {
-    min-height: 22pt;
+    min-height: 20pt;
     padding: 2pt 6pt;
     justify: end;
     font-size: 12pt;
@@ -55,8 +57,9 @@
 .display-well {
     display: flex;
     direction: column;
-    padding: 8pt 12pt;
-    gap: 4pt;
+    shrink: 0;
+    padding: 6pt 10pt;
+    gap: 2pt;
     background: @view-bg;
     border: 1pt @border-subtle;
     border-radius: 6pt;
@@ -65,26 +68,26 @@
 }
 
 .display-meta {
-    min-height: 20pt;
+    min-height: 18pt;
     gap: 6pt;
 }
 
 .mini-btn {
-    min-height: 20pt;
-    padding: 2pt 6pt;
-    font-size: 11pt;
+    min-height: 18pt;
+    padding: 1pt 6pt;
+    font-size: 10pt;
     color: @text-secondary;
 }
 
 .expr-line {
-    font-size: 12pt;
+    font-size: 11pt;
     color: @text-secondary;
     text-align: end;
     grow: 1;
 }
 
 .result-line {
-    font-size: 28pt;
+    font-size: 24pt;
     font-weight: bold;
     color: @text-primary;
     text-align: end;
@@ -95,14 +98,15 @@
 .extended-panel {
     display: flex;
     direction: column;
-    gap: 6pt;
+    shrink: 0;
+    gap: 4pt;
 }
 
 .prog-panel {
     display: flex;
     direction: column;
-    padding: 6pt 10pt;
-    gap: 3pt;
+    padding: 4pt 8pt;
+    gap: 1pt;
     background: @sidebar-bg;
     border: 1pt @border-subtle;
     border-radius: 5pt;
@@ -114,14 +118,14 @@
 }
 
 .prog-tag {
-    font-size: 11pt;
+    font-size: 10pt;
     font-weight: semibold;
     color: @accent-text;
-    min-width: 30pt;
+    min-width: 28pt;
 }
 
 .prog-val {
-    font-size: 11pt;
+    font-size: 10pt;
     color: @text-primary;
     text-align: end;
     grow: 1;
@@ -129,13 +133,13 @@
 
 .sci-grid {
     grid-columns: repeat(4, 1fr);
-    gap: 6pt;
+    gap: 4pt;
 }
 
 .key-sci {
-    min-height: 28pt;
-    padding: 4pt 4pt;
-    font-size: 12pt;
+    min-height: 22pt;
+    padding: 2pt 4pt;
+    font-size: 11pt;
     font-weight: medium;
 }
 
@@ -143,14 +147,15 @@
 
 .keypad {
     grid-columns: repeat(4, 1fr);
-    gap: 6pt;
-    grow: 1;
+    gap: 4pt;
+    grow: 0;
+    shrink: 0;
 }
 
 .key-btn {
-    min-height: 38pt;
-    padding: 6pt 4pt;
-    font-size: 15pt;
+    min-height: 34pt;
+    padding: 4pt 4pt;
+    font-size: 14pt;
     font-weight: medium;
     border-radius: 5pt;
 }
@@ -162,11 +167,11 @@
 
 .key-op {
     color: @accent-text;
-    font-size: 17pt;
+    font-size: 16pt;
     font-weight: semibold;
 }
 
 .key-eq {
-    font-size: 17pt;
+    font-size: 16pt;
     font-weight: bold;
 }

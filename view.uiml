@@ -1,4 +1,4 @@
-<window title="Calculator" width="300" height="440" min-width="300" min-height="420">
+<window title="Calculator" width="312" height="488" min-width="300" min-height="472">
     <header-bar>
         <mode-buttons id="calc-mode" slot="center" items="Basic|Extended" selected="0" on-change="on_mode_change"/>
     </header-bar>
@@ -40,7 +40,7 @@
                         <label id="prog-oct" class="prog-val monospace">0o0</label>
                     </box>
                 </box>
-                <grid columns="4" gap="6" class="sci-grid">
+                <grid columns="4" gap="4" class="sci-grid">
                     <button id="btn-sin" class="key-sci" on-click="on_fn_sin">sin</button>
                     <button id="btn-cos" class="key-sci" on-click="on_fn_cos">cos</button>
                     <button id="btn-tan" class="key-sci" on-click="on_fn_tan">tan</button>
@@ -53,7 +53,7 @@
             </box>
 
             <!-- Tactile 4-Column Primary Keypad -->
-            <grid columns="4" gap="6" class="keypad">
+            <grid columns="4" gap="4" class="keypad">
                 <button id="btn-c" class="key-btn key-util" tooltip="Clear (Esc)" on-click="on_clear">C</button>
                 <button id="btn-neg" class="key-btn key-util" tooltip="Negate" on-click="on_negate">±</button>
                 <button id="btn-pct" class="key-btn key-util" tooltip="Percent (%)" on-click="on_percent">%</button>

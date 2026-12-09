@@ -6,6 +6,7 @@ local LN2 = 0.6931471805599453
 local MAX_HISTORY = 24
 
 local tokens = {}
+local open_parens = 0
 local current_input = "0"
 local fresh_input = true
 local has_error = false
@@ -195,6 +196,10 @@ local function op_symbol(op)
     return op
 end
 
+local function is_binary_op(tok)
+    return tok == "+" or tok == "-" or tok == "*" or tok == "/"
+end
+
 local function build_expr_preview()
     if #tokens == 0 then
         return last_expr_str
@@ -202,8 +207,10 @@ local function build_expr_preview()
     local parts = {}
     for i = 1, #tokens do
         local tok = tokens[i]
-        if tok == "+" or tok == "-" or tok == "*" or tok == "/" then
+        if is_binary_op(tok) then
             table.insert(parts, op_symbol(tok))
+        elseif tok == "(" or tok == ")" then
+            table.insert(parts, tok)
         else
             table.insert(parts, format_num(tok))
         end
@@ -274,6 +281,7 @@ local function push_history(expr_str, result_str)
         table.remove(history, 1)
     end
     render_history()
+    ui_scroll_to("history-scroll", -1)
 end
 
 function on_history_click(id)
@@ -296,9 +304,9 @@ function on_clear_history()
     ui_show_toast("History tape cleared")
 end
 
--- ---- Expression Evaluation (Standard * / Precedence Over + -) ----
+-- ---- Expression Evaluation (Parentheses + Standard * / Precedence Over + -) ----
 
-local function evaluate_tokens(tok_list)
+local function evaluate_flat(tok_list)
     if #tok_list == 0 then
         return 0, true
     end
@@ -344,11 +352,65 @@ local function evaluate_tokens(tok_list)
     return acc, true
 end
 
+local function evaluate_tokens(tok_list)
+    if #tok_list == 0 then
+        return 0, true
+    end
+    local work = {}
+    for i = 1, #tok_list do
+        work[i] = tok_list[i]
+    end
+    while true do
+        local close_idx = nil
+        for i = 1, #work do
+            if work[i] == ")" then
+                close_idx = i
+                break
+            end
+        end
+        if close_idx == nil then
+            break
+        end
+        local open_idx = nil
+        for i = close_idx - 1, 1, -1 do
+            if work[i] == "(" then
+                open_idx = i
+                break
+            end
+        end
+        if open_idx == nil then
+            return nil, false
+        end
+        local inner = {}
+        for i = open_idx + 1, close_idx - 1 do
+            table.insert(inner, work[i])
+        end
+        if #inner == 0 then
+            return nil, false
+        end
+        local sub_val, ok = evaluate_flat(inner)
+        if not ok or sub_val == nil then
+            return nil, false
+        end
+        local next_work = {}
+        for i = 1, open_idx - 1 do
+            table.insert(next_work, work[i])
+        end
+        table.insert(next_work, sub_val)
+        for i = close_idx + 1, #work do
+            table.insert(next_work, work[i])
+        end
+        work = next_work
+    end
+    return evaluate_flat(work)
+end
+
 -- ---- Input Actions ----
 
 local function input_digit(d)
     if has_error then
         tokens = {}
+        open_parens = 0
         has_error = false
         last_expr_str = ""
         current_input = d
@@ -359,6 +421,8 @@ local function input_digit(d)
     if fresh_input then
         if #tokens == 0 then
             last_expr_str = ""
+        elseif tokens[#tokens] == ")" then
+            table.insert(tokens, "*")
         end
         current_input = d
         fresh_input = false
@@ -375,6 +439,7 @@ end
 local function input_decimal()
     if has_error then
         tokens = {}
+        open_parens = 0
         has_error = false
         last_expr_str = ""
         current_input = "0."
@@ -385,6 +450,8 @@ local function input_decimal()
     if fresh_input then
         if #tokens == 0 then
             last_expr_str = ""
+        elseif tokens[#tokens] == ")" then
+            table.insert(tokens, "*")
         end
         current_input = "0."
         fresh_input = false
@@ -394,15 +461,64 @@ local function input_decimal()
     update_display()
 end
 
+local function input_open_paren()
+    if has_error then
+        tokens = {}
+        open_parens = 0
+        has_error = false
+        last_expr_str = ""
+        current_input = "0"
+        fresh_input = true
+    end
+    if not fresh_input then
+        local val = tonumber(current_input) or 0
+        table.insert(tokens, val)
+        table.insert(tokens, "*")
+    elseif #tokens > 0 and tokens[#tokens] == ")" then
+        table.insert(tokens, "*")
+    elseif #tokens == 0 then
+        last_expr_str = ""
+    end
+    table.insert(tokens, "(")
+    open_parens = open_parens + 1
+    fresh_input = true
+    update_display()
+end
+
+local function input_close_paren()
+    if has_error or open_parens <= 0 then
+        return
+    end
+    local last_tok = tokens[#tokens]
+    if not fresh_input then
+        local val = tonumber(current_input) or 0
+        table.insert(tokens, val)
+    elseif last_tok == "(" or is_binary_op(last_tok) then
+        local val = tonumber(current_input) or 0
+        table.insert(tokens, val)
+    end
+    table.insert(tokens, ")")
+    open_parens = open_parens - 1
+    fresh_input = true
+    update_display()
+end
+
 local function input_operator(op)
     if has_error then
         return
     end
-    if fresh_input and #tokens >= 2 then
-        -- Replace trailing pending operator cleanly
-        tokens[#tokens] = op
-        update_display()
-        return
+    if fresh_input and #tokens >= 1 then
+        local last_tok = tokens[#tokens]
+        if is_binary_op(last_tok) then
+            -- Replace trailing pending operator cleanly
+            tokens[#tokens] = op
+            update_display()
+            return
+        elseif last_tok == ")" then
+            table.insert(tokens, op)
+            update_display()
+            return
+        end
     end
     local val = tonumber(current_input) or 0
     table.insert(tokens, val)
@@ -420,7 +536,14 @@ local function commit_equals()
     for i = 1, #tokens do
         table.insert(eval_list, tokens[i])
     end
-    table.insert(eval_list, val)
+    if #eval_list == 0 or (not fresh_input) or eval_list[#eval_list] ~= ")" then
+        table.insert(eval_list, val)
+    end
+    local rem_parens = open_parens
+    while rem_parens > 0 do
+        table.insert(eval_list, ")")
+        rem_parens = rem_parens - 1
+    end
 
     if #eval_list == 1 then
         last_expr_str = format_num(val) .. " ="
@@ -434,8 +557,10 @@ local function commit_equals()
     local parts = {}
     for i = 1, #eval_list do
         local tok = eval_list[i]
-        if tok == "+" or tok == "-" or tok == "*" or tok == "/" then
+        if is_binary_op(tok) then
             table.insert(parts, op_symbol(tok))
+        elseif tok == "(" or tok == ")" then
+            table.insert(parts, tok)
         else
             table.insert(parts, format_num(tok))
         end
@@ -444,6 +569,7 @@ local function commit_equals()
 
     local res, ok = evaluate_tokens(eval_list)
     tokens = {}
+    open_parens = 0
     fresh_input = true
     if not ok or res == nil then
         has_error = true
@@ -504,10 +630,14 @@ function on_mode_change(idx)
     else
         ui_add_class("extended-panel", "hidden")
     end
+    if #history > 0 then
+        ui_scroll_to("history-scroll", -1)
+    end
 end
 
 function on_clear()
     tokens = {}
+    open_parens = 0
     current_input = "0"
     fresh_input = true
     has_error = false
@@ -612,11 +742,20 @@ function on_key(key, mods)
         return
     end
 
-    if shift and key == "8" then
+    if shift and key == "=" then
+        input_operator("+")
+        return
+    elseif shift and key == "8" then
         input_operator("*")
         return
     elseif shift and key == "5" then
         on_percent()
+        return
+    elseif shift and key == "9" then
+        input_open_paren()
+        return
+    elseif shift and key == "0" then
+        input_close_paren()
         return
     end
 
@@ -624,6 +763,10 @@ function on_key(key, mods)
         input_digit(key)
     elseif key == "." then
         input_decimal()
+    elseif key == "(" then
+        input_open_paren()
+    elseif key == ")" then
+        input_close_paren()
     elseif key == "+" or key == "-" or key == "*" or key == "/" then
         input_operator(key)
     elseif key == "%" then
