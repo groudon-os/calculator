@@ -1,0 +1,84 @@
+<window title="Calculator" width="300" height="440" min-width="300" min-height="420">
+    <header-bar>
+        <mode-buttons id="calc-mode" slot="center" items="Basic|Extended" selected="0" on-change="on_mode_change"/>
+    </header-bar>
+
+    <overlay>
+        <box class="calc-root">
+            <!-- Scrollable Expression History Tape -->
+            <scroll-view id="history-scroll" class="history-tape">
+                <box id="history-list" class="history-list">
+                    <label class="caption history-empty">History tape</label>
+                </box>
+            </scroll-view>
+
+            <!-- Active Display Readout -->
+            <box class="display-well">
+                <box class="row between display-meta">
+                    <box class="row tight">
+                        <button id="btn-copy" class="flat mini-btn" tooltip="Copy Result (Ctrl+C)" on-click="on_copy_result">Copy</button>
+                        <button id="btn-clear-hist" class="flat mini-btn" tooltip="Clear History" on-click="on_clear_history">Clear Tape</button>
+                    </box>
+                    <label id="expr-display" class="expr-line"> </label>
+                </box>
+                <label id="result-display" class="result-line">0</label>
+            </box>
+
+            <!-- Expandable Extended / Programmer Panel -->
+            <box id="extended-panel" class="extended-panel hidden">
+                <box class="prog-panel">
+                    <box class="row prog-row">
+                        <label class="prog-tag monospace">HEX</label>
+                        <label id="prog-hex" class="prog-val monospace">0x0</label>
+                    </box>
+                    <box class="row prog-row">
+                        <label class="prog-tag monospace">BIN</label>
+                        <label id="prog-bin" class="prog-val monospace">0b0</label>
+                    </box>
+                    <box class="row prog-row">
+                        <label class="prog-tag monospace">OCT</label>
+                        <label id="prog-oct" class="prog-val monospace">0o0</label>
+                    </box>
+                </box>
+                <grid columns="4" gap="6" class="sci-grid">
+                    <button id="btn-sin" class="key-sci" on-click="on_fn_sin">sin</button>
+                    <button id="btn-cos" class="key-sci" on-click="on_fn_cos">cos</button>
+                    <button id="btn-tan" class="key-sci" on-click="on_fn_tan">tan</button>
+                    <button id="btn-pi" class="key-sci" on-click="on_const_pi">pi</button>
+                    <button id="btn-sqrt" class="key-sci" on-click="on_fn_sqrt">sqrt</button>
+                    <button id="btn-sq" class="key-sci" on-click="on_fn_sq">x²</button>
+                    <button id="btn-ln" class="key-sci" on-click="on_fn_ln">ln</button>
+                    <button id="btn-inv" class="key-sci" on-click="on_fn_inv">1/x</button>
+                </grid>
+            </box>
+
+            <!-- Tactile 4-Column Primary Keypad -->
+            <grid columns="4" gap="6" class="keypad">
+                <button id="btn-c" class="key-btn key-util" tooltip="Clear (Esc)" on-click="on_clear">C</button>
+                <button id="btn-neg" class="key-btn key-util" tooltip="Negate" on-click="on_negate">±</button>
+                <button id="btn-pct" class="key-btn key-util" tooltip="Percent (%)" on-click="on_percent">%</button>
+                <button id="btn-div" class="key-btn key-op" tooltip="Divide (/)" on-click="on_op_div">÷</button>
+
+                <button id="btn-7" class="key-btn" on-click="on_digit_7">7</button>
+                <button id="btn-8" class="key-btn" on-click="on_digit_8">8</button>
+                <button id="btn-9" class="key-btn" on-click="on_digit_9">9</button>
+                <button id="btn-mul" class="key-btn key-op" tooltip="Multiply (*)" on-click="on_op_mul">×</button>
+
+                <button id="btn-4" class="key-btn" on-click="on_digit_4">4</button>
+                <button id="btn-5" class="key-btn" on-click="on_digit_5">5</button>
+                <button id="btn-6" class="key-btn" on-click="on_digit_6">6</button>
+                <button id="btn-sub" class="key-btn key-op" tooltip="Subtract (-)" on-click="on_op_sub">−</button>
+
+                <button id="btn-1" class="key-btn" on-click="on_digit_1">1</button>
+                <button id="btn-2" class="key-btn" on-click="on_digit_2">2</button>
+                <button id="btn-3" class="key-btn" on-click="on_digit_3">3</button>
+                <button id="btn-add" class="key-btn key-op" tooltip="Add (+)" on-click="on_op_add">+</button>
+
+                <button id="btn-0" class="key-btn" on-click="on_digit_0">0</button>
+                <button id="btn-dot" class="key-btn" on-click="on_decimal">.</button>
+                <button id="btn-bs" class="key-btn key-util" tooltip="Backspace" on-click="on_backspace">←</button>
+                <button id="btn-eq" class="key-btn suggested key-eq" tooltip="Equals (Enter)" on-click="on_equals">=</button>
+            </grid>
+        </box>
+    </overlay>
+</window>

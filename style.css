@@ -1,0 +1,172 @@
+/* Calculator.app local style overlay
+ * Strictly conforms to docs/spec/15-milotic-uiml-and-css.md (finite v1 scope).
+ */
+
+.calc-root {
+    display: flex;
+    direction: column;
+    grow: 1;
+    padding: 8pt 10pt 10pt 10pt;
+    gap: 8pt;
+}
+
+.between {
+    justify: between;
+}
+
+/* ---- Expression History Tape ---- */
+
+.history-tape {
+    min-height: 44pt;
+    max-height: 76pt;
+    background: @sidebar-bg;
+    border: 1pt @border-subtle;
+    border-radius: 5pt;
+    padding: 4pt 6pt;
+}
+
+.history-list {
+    display: flex;
+    direction: column;
+    gap: 2pt;
+}
+
+.history-empty {
+    text-align: end;
+    padding: 6pt 4pt;
+}
+
+.history-row {
+    min-height: 22pt;
+    padding: 2pt 6pt;
+    justify: end;
+    font-size: 12pt;
+    font-weight: regular;
+    color: @text-secondary;
+    text-align: end;
+}
+
+.history-row:hover {
+    color: @text-primary;
+}
+
+/* ---- Display Readout Well ---- */
+
+.display-well {
+    display: flex;
+    direction: column;
+    padding: 8pt 12pt;
+    gap: 4pt;
+    background: @view-bg;
+    border: 1pt @border-subtle;
+    border-radius: 6pt;
+    inner-highlight: 1pt @inner-highlight;
+    shadow: 0pt 1pt 2pt @shadow-subtle;
+}
+
+.display-meta {
+    min-height: 20pt;
+    gap: 6pt;
+}
+
+.mini-btn {
+    min-height: 20pt;
+    padding: 2pt 6pt;
+    font-size: 11pt;
+    color: @text-secondary;
+}
+
+.expr-line {
+    font-size: 12pt;
+    color: @text-secondary;
+    text-align: end;
+    grow: 1;
+}
+
+.result-line {
+    font-size: 28pt;
+    font-weight: bold;
+    color: @text-primary;
+    text-align: end;
+}
+
+/* ---- Extended / Programmer Panel ---- */
+
+.extended-panel {
+    display: flex;
+    direction: column;
+    gap: 6pt;
+}
+
+.prog-panel {
+    display: flex;
+    direction: column;
+    padding: 6pt 10pt;
+    gap: 3pt;
+    background: @sidebar-bg;
+    border: 1pt @border-subtle;
+    border-radius: 5pt;
+}
+
+.prog-row {
+    gap: 8pt;
+    justify: between;
+}
+
+.prog-tag {
+    font-size: 11pt;
+    font-weight: semibold;
+    color: @accent-text;
+    min-width: 30pt;
+}
+
+.prog-val {
+    font-size: 11pt;
+    color: @text-primary;
+    text-align: end;
+    grow: 1;
+}
+
+.sci-grid {
+    grid-columns: repeat(4, 1fr);
+    gap: 6pt;
+}
+
+.key-sci {
+    min-height: 28pt;
+    padding: 4pt 4pt;
+    font-size: 12pt;
+    font-weight: medium;
+}
+
+/* ---- Primary 4-Column Keypad ---- */
+
+.keypad {
+    grid-columns: repeat(4, 1fr);
+    gap: 6pt;
+    grow: 1;
+}
+
+.key-btn {
+    min-height: 38pt;
+    padding: 6pt 4pt;
+    font-size: 15pt;
+    font-weight: medium;
+    border-radius: 5pt;
+}
+
+.key-util {
+    color: @text-secondary;
+    font-weight: semibold;
+}
+
+.key-op {
+    color: @accent-text;
+    font-size: 17pt;
+    font-weight: semibold;
+}
+
+.key-eq {
+    font-size: 17pt;
+    font-weight: bold;
+}

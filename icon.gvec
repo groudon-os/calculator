@@ -1,0 +1,136 @@
+gvec 1
+canvas 64 64
+
+// Ground shadow matching elementary OS 8 icon style
+radial g_shadow 32 58.5 23
+    stop 0 #00000050
+    stop 0.65 #00000018
+    stop 1 #00000000
+end
+
+// Charcoal slate calculator chassis
+linear g_body 32 5 32 59
+    stop 0 #4A505E
+    stop 0.5 #353A45
+    stop 1 #252932
+end
+
+// Crisp 1px top/bottom inner glass highlight
+linear g_rim 32 6 32 58
+    stop 0 #FFFFFF4A
+    stop 0.25 #FFFFFF14
+    stop 0.85 #FFFFFF0A
+    stop 1 #FFFFFF24
+end
+
+// Recessed cool-sage LCD readout screen
+linear g_lcd 32 10 32 24
+    stop 0 #C7D7C8
+    stop 1 #DFEADF
+end
+
+// Tactile neutral dark-slate key cap
+linear g_key 32 28 32 54
+    stop 0 #5D6475
+    stop 1 #484E5C
+end
+
+// Tactile utility/operator key cap
+linear g_op 32 28 32 54
+    stop 0 #4B5262
+    stop 1 #3B414F
+end
+
+// Prominent Aqua orange "=" key cap
+linear g_eq 49 41 49 55
+    stop 0 #FFA154
+    stop 0.45 #F37329
+    stop 1 #CC3B02
+end
+
+// Ground shadow
+fill @g_shadow
+ellipse 32 58.5 21 3.8
+
+// Main rounded slate body
+fill @g_body
+stroke #161920CC
+width 1
+roundrect 9 5 46 54 6
+
+// Inner body highlight frame
+fill none
+stroke @g_rim
+width 1
+roundrect 10 6 44 52 5
+
+// Recessed LCD screen bezel and glass
+fill @g_lcd
+stroke #1B2028CC
+width 1
+roundrect 14 10 36 13.5 3
+
+// Subtle LCD inner shadow bar along top edge
+fill #22302624
+stroke none
+roundrect 15 11 34 2 1
+
+// Crisp right-aligned LCD readout digits ("42")
+fill #263329
+stroke none
+roundrect 32 14.5 2 4.5 0.6
+roundrect 32 17.5 6 1.8 0.6
+roundrect 36 14.5 2 6.8 0.6
+roundrect 40.5 14.5 6 1.8 0.6
+roundrect 44.7 14.5 1.8 3.8 0.6
+roundrect 40.5 17.2 6 1.8 0.6
+roundrect 40.5 17.2 1.8 4.1 0.6
+roundrect 40.5 19.5 6 1.8 0.6
+
+// Row 1 keys (7, 8, 9, ÷)
+fill @g_key
+stroke #1B1E2699
+width 0.8
+roundrect 14 27 7.5 6.8 2
+roundrect 23.5 27 7.5 6.8 2
+roundrect 33 27 7.5 6.8 2
+fill @g_op
+roundrect 42.5 27 7.5 6.8 2
+
+// Row 2 keys (4, 5, 6, ×)
+fill @g_key
+roundrect 14 35.8 7.5 6.8 2
+roundrect 23.5 35.8 7.5 6.8 2
+roundrect 33 35.8 7.5 6.8 2
+fill @g_op
+roundrect 42.5 35.8 7.5 6.8 2
+
+// Row 3 keys (1, 2, 3) + tall Aqua orange "=" key
+fill @g_key
+roundrect 14 44.6 7.5 9.8 2
+roundrect 23.5 44.6 7.5 9.8 2
+roundrect 33 44.6 7.5 9.8 2
+
+// Aqua orange "=" key
+fill @g_eq
+stroke #9E2A00CC
+width 0.9
+roundrect 42.5 44.6 7.5 9.8 2
+
+// Crisp white "=" glyph on Aqua orange key
+fill #FFFFFF
+stroke none
+roundrect 44.3 47.6 3.9 1.4 0.5
+roundrect 44.3 50.2 3.9 1.4 0.5
+
+// Subtle key top specular highlights
+fill #FFFFFF36
+roundrect 15 27.6 5.5 1 0.4
+roundrect 24.5 27.6 5.5 1 0.4
+roundrect 34 27.6 5.5 1 0.4
+roundrect 43.5 27.6 5.5 1 0.4
+roundrect 15 36.4 5.5 1 0.4
+roundrect 24.5 36.4 5.5 1 0.4
+roundrect 34 36.4 5.5 1 0.4
+roundrect 43.5 36.4 5.5 1 0.4
+roundrect 43.5 45.3 5.5 1 0.4

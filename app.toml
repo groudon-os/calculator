@@ -1,0 +1,10 @@
+name = "Calculator"
+identifier = "groudon.calculator"
+summary = "Compact elementary calculator with history tape and programmer mode"
+category = "Accessories"
+runtime = "kahlua"
+entry = "main.lua"
+view = "view.uiml"
+style = "style.css"
+icon = "icon.gvec"
+permissions = []
