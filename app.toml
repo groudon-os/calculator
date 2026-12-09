@@ -1,6 +1,6 @@
 name = "Calculator"
 identifier = "groudon.calculator"
-summary = "Compact elementary calculator with history tape and programmer mode"
+summary = "Solve simple equations and scientific calculations"
 category = "Accessories"
 runtime = "kahlua"
 entry = "main.lua"

@@ -1,84 +1,128 @@
-<window title="Calculator" width="312" height="488" min-width="300" min-height="472">
-    <header-bar>
-        <mode-buttons id="calc-mode" slot="center" items="Basic|Extended" selected="0" on-change="on_mode_change"/>
+<window title="Calculator" width="290" height="338" min-width="290" min-height="338" resizable="false">
+    <!-- Flat, titleless Pantheon CSD HeaderBar: Close-left only + trailing History & Extended controls -->
+    <header-bar class="flat calc-header">
+        <box slot="center" class="header-spacer"/>
+        <button id="btn-history" slot="end" class="flat header-icon-btn"
+                icon="document-open-recent-symbolic" disabled="true"
+                tooltip="History (Ctrl+H)" on-click="on_toggle_history"/>
+        <button id="btn-extended" slot="end" class="flat header-icon-btn"
+                icon="view-sidebar-end-symbolic"
+                tooltip="Show extended functionality (Ctrl+E)" on-click="on_toggle_extended"/>
     </header-bar>
 
     <overlay>
-        <box class="calc-root">
-            <!-- Scrollable Expression History Tape -->
-            <scroll-view id="history-scroll" class="history-tape">
-                <box id="history-list" class="history-list">
-                    <label class="caption history-empty">History tape</label>
+        <box id="calc-shell" class="calc-shell">
+            <!-- Full-width Warning InfoBar (hidden by default; auto-dismisses on edit/clear/success) -->
+            <box id="error-bar" class="info-bar warning hidden">
+                <icon name="dialog-warning-symbolic" size="16"/>
+                <label id="error-label" class="info-bar-text"> </label>
+            </box>
+
+            <!-- Main Padded Body (6pt outer margins, 6pt gap) -->
+            <box class="calc-body">
+                <!-- Side-by-side Basic (278pt) + Extended (278pt, hidden initially) -->
+                <box class="keypad-row">
+                    <!-- Basic 4-Column Unit (278 x 288 pt) -->
+                    <box id="basic-column" class="basic-column">
+                        <!-- Row 0: Editable Right-Aligned Expression Well (278 x 43 pt) -->
+                        <text-field id="expr-entry" class="expr-entry"
+                                    value="" on-input="on_expr_input" on-submit="on_equals"/>
+
+                        <!-- Rows 1..5: Uniform 65 x 43 pt Basic Keypad (278 x 239 pt) -->
+                        <grid id="basic-grid" columns="4" gap="6" class="calc-grid">
+                            <!-- Row 1 -->
+                            <button id="btn-c" class="key-btn destructive" tooltip="Clear entry (Esc)" on-click="on_clear">C</button>
+                            <button id="btn-bs" class="key-btn key-icon" icon="edit-clear-symbolic" tooltip="Backspace" on-click="on_backspace"/>
+                            <button id="btn-pct" class="key-btn" tooltip="Percentage (%)" on-click="on_key_pct">%</button>
+                            <button id="btn-div" class="key-btn key-op" tooltip="Divide (/)" on-click="on_key_div">÷</button>
+                            <!-- Row 2 -->
+                            <button id="btn-7" class="key-btn" on-click="on_key_7">7</button>
+                            <button id="btn-8" class="key-btn" on-click="on_key_8">8</button>
+                            <button id="btn-9" class="key-btn" on-click="on_key_9">9</button>
+                            <button id="btn-mul" class="key-btn key-op" tooltip="Multiply (*)" on-click="on_key_mul">×</button>
+                            <!-- Row 3 -->
+                            <button id="btn-4" class="key-btn" on-click="on_key_4">4</button>
+                            <button id="btn-5" class="key-btn" on-click="on_key_5">5</button>
+                            <button id="btn-6" class="key-btn" on-click="on_key_6">6</button>
+                            <button id="btn-sub" class="key-btn key-op" tooltip="Subtract (-)" on-click="on_key_sub">−</button>
+                            <!-- Row 4 -->
+                            <button id="btn-1" class="key-btn" on-click="on_key_1">1</button>
+                            <button id="btn-2" class="key-btn" on-click="on_key_2">2</button>
+                            <button id="btn-3" class="key-btn" on-click="on_key_3">3</button>
+                            <button id="btn-add" class="key-btn key-op" tooltip="Add (+)" on-click="on_key_add">+</button>
+                            <!-- Row 5 -->
+                            <button id="btn-0" class="key-btn" on-click="on_key_0">0</button>
+                            <button id="btn-dot" class="key-btn" on-click="on_key_dot">.</button>
+                            <button id="btn-ans" class="key-btn" disabled="true" tooltip="Insert last result" on-click="on_key_ans">ANS</button>
+                            <button id="btn-eq" class="key-btn suggested key-eq" tooltip="Calculate Result (Enter)" on-click="on_equals">=</button>
+                        </grid>
+                    </box>
+
+                    <!-- Extended 4x6 Scientific & Memory Grid (278 x 288 pt, aligned Row 0..5 with Basic) -->
+                    <grid id="extended-grid" columns="4" gap="6" class="calc-grid extended-grid hidden">
+                        <!-- Row 0 -->
+                        <button id="btn-ms" class="key-btn" tooltip="Set memory value" on-click="on_mem_store">MS</button>
+                        <button id="btn-lparen" class="key-btn" tooltip="Start Group" on-click="on_key_lparen">(</button>
+                        <button id="btn-rparen" class="key-btn" tooltip="End Group" on-click="on_key_rparen">)</button>
+                        <button id="btn-log10" class="key-btn" tooltip="Logarithm Base 10" on-click="on_fn_log10">log₁₀</button>
+                        <!-- Row 1 -->
+                        <button id="btn-mr" class="key-btn" disabled="true" tooltip="Recall value from memory" on-click="on_mem_recall">MR</button>
+                        <button id="btn-pow" class="key-btn" tooltip="Exponent (^)" on-click="on_key_pow">xʸ</button>
+                        <button id="btn-sqrt" class="key-btn" tooltip="Root" on-click="on_fn_sqrt">√</button>
+                        <button id="btn-ln" class="key-btn" tooltip="Natural Logarithm" on-click="on_fn_ln">ln</button>
+                        <!-- Row 2 -->
+                        <button id="btn-mplus" class="key-btn" tooltip="Add to stored value" on-click="on_mem_add">M+</button>
+                        <button id="btn-sin" class="key-btn" tooltip="Sine (radians)" on-click="on_fn_sin">sin</button>
+                        <button id="btn-sinh" class="key-btn" tooltip="Hyperbolic Sine" on-click="on_fn_sinh">sinh</button>
+                        <button id="btn-asin" class="key-btn" tooltip="Inverse Sine" on-click="on_fn_asin">sin⁻¹</button>
+                        <!-- Row 3 -->
+                        <button id="btn-mminus" class="key-btn" tooltip="Subtract from stored value" on-click="on_mem_sub">M−</button>
+                        <button id="btn-cos" class="key-btn" tooltip="Cosine (radians)" on-click="on_fn_cos">cos</button>
+                        <button id="btn-cosh" class="key-btn" tooltip="Hyperbolic Cosine" on-click="on_fn_cosh">cosh</button>
+                        <button id="btn-acos" class="key-btn" tooltip="Inverse Cosine" on-click="on_fn_acos">cos⁻¹</button>
+                        <!-- Row 4 -->
+                        <button id="btn-mc" class="key-btn" disabled="true" tooltip="Clear memory" on-click="on_mem_clear">MC</button>
+                        <button id="btn-tan" class="key-btn" tooltip="Tangent (radians)" on-click="on_fn_tan">tan</button>
+                        <button id="btn-tanh" class="key-btn" tooltip="Hyperbolic Tangent" on-click="on_fn_tanh">tanh</button>
+                        <button id="btn-atan" class="key-btn" tooltip="Inverse Tangent" on-click="on_fn_atan">tan⁻¹</button>
+                        <!-- Row 5 -->
+                        <button id="btn-gt" class="key-btn" disabled="true" tooltip="Grand Total" on-click="on_grand_total">GT</button>
+                        <button id="btn-pi" class="key-btn" tooltip="Pi" on-click="on_key_pi">π</button>
+                        <button id="btn-e" class="key-btn" tooltip="Euler's Number" on-click="on_key_e">e</button>
+                        <button id="btn-inv" class="key-btn" tooltip="Reciprocal (1/x)" on-click="on_fn_reciprocal">x⁻¹</button>
+                    </grid>
                 </box>
+
+                <!-- Compact Single-Line Base Readout (Extended Mode ONLY when result is integer, 24pt tall) -->
+                <box id="base-strip" class="row base-strip hidden">
+                    <label class="base-tag monospace">HEX</label>
+                    <label id="base-hex" class="base-val monospace">0x0</label>
+                    <label class="base-tag monospace">OCT</label>
+                    <label id="base-oct" class="base-val monospace">0o0</label>
+                    <label class="base-tag monospace">BIN</label>
+                    <label id="base-bin" class="base-val monospace">0b0</label>
+                </box>
+            </box>
+        </box>
+
+        <!-- Floating History Sheet inside <overlay> (278 x 268 pt; opens below HeaderBar) -->
+        <box id="history-sheet" class="history-sheet hidden">
+            <label class="history-caption">Insert a previous expression or result into the current calculation.</label>
+            <scroll-view id="history-scroll" class="history-frame">
+                <list-box id="history-list" class="history-list"/>
             </scroll-view>
-
-            <!-- Active Display Readout -->
-            <box class="display-well">
-                <box class="row between display-meta">
-                    <box class="row tight">
-                        <button id="btn-copy" class="flat mini-btn" tooltip="Copy Result (Ctrl+C)" on-click="on_copy_result">Copy</button>
-                        <button id="btn-clear-hist" class="flat mini-btn" tooltip="Clear History" on-click="on_clear_history">Clear Tape</button>
-                    </box>
-                    <label id="expr-display" class="expr-line"> </label>
-                </box>
-                <label id="result-display" class="result-line">0</label>
+            <box class="row history-mode-row">
+                <label class="history-mode-label">Value to insert:</label>
+                <radio-button id="radio-expr" group="hist-insert" checked="false" on-toggle="on_hist_mode_expr">Expression</radio-button>
+                <radio-button id="radio-res" group="hist-insert" checked="true" on-toggle="on_hist_mode_res">Result</radio-button>
             </box>
-
-            <!-- Expandable Extended / Programmer Panel -->
-            <box id="extended-panel" class="extended-panel hidden">
-                <box class="prog-panel">
-                    <box class="row prog-row">
-                        <label class="prog-tag monospace">HEX</label>
-                        <label id="prog-hex" class="prog-val monospace">0x0</label>
-                    </box>
-                    <box class="row prog-row">
-                        <label class="prog-tag monospace">BIN</label>
-                        <label id="prog-bin" class="prog-val monospace">0b0</label>
-                    </box>
-                    <box class="row prog-row">
-                        <label class="prog-tag monospace">OCT</label>
-                        <label id="prog-oct" class="prog-val monospace">0o0</label>
-                    </box>
+            <box class="row between history-actions">
+                <button id="btn-hist-clear" class="destructive hist-action-btn" on-click="on_history_clear">Clear History</button>
+                <box class="row tight">
+                    <button id="btn-hist-close" class="hist-action-btn" on-click="on_history_close">Close</button>
+                    <button id="btn-hist-insert" class="suggested hist-action-btn" on-click="on_history_insert">Insert</button>
                 </box>
-                <grid columns="4" gap="4" class="sci-grid">
-                    <button id="btn-sin" class="key-sci" on-click="on_fn_sin">sin</button>
-                    <button id="btn-cos" class="key-sci" on-click="on_fn_cos">cos</button>
-                    <button id="btn-tan" class="key-sci" on-click="on_fn_tan">tan</button>
-                    <button id="btn-pi" class="key-sci" on-click="on_const_pi">pi</button>
-                    <button id="btn-sqrt" class="key-sci" on-click="on_fn_sqrt">sqrt</button>
-                    <button id="btn-sq" class="key-sci" on-click="on_fn_sq">x²</button>
-                    <button id="btn-ln" class="key-sci" on-click="on_fn_ln">ln</button>
-                    <button id="btn-inv" class="key-sci" on-click="on_fn_inv">1/x</button>
-                </grid>
             </box>
-
-            <!-- Tactile 4-Column Primary Keypad -->
-            <grid columns="4" gap="4" class="keypad">
-                <button id="btn-c" class="key-btn key-util" tooltip="Clear (Esc)" on-click="on_clear">C</button>
-                <button id="btn-neg" class="key-btn key-util" tooltip="Negate" on-click="on_negate">±</button>
-                <button id="btn-pct" class="key-btn key-util" tooltip="Percent (%)" on-click="on_percent">%</button>
-                <button id="btn-div" class="key-btn key-op" tooltip="Divide (/)" on-click="on_op_div">÷</button>
-
-                <button id="btn-7" class="key-btn" on-click="on_digit_7">7</button>
-                <button id="btn-8" class="key-btn" on-click="on_digit_8">8</button>
-                <button id="btn-9" class="key-btn" on-click="on_digit_9">9</button>
-                <button id="btn-mul" class="key-btn key-op" tooltip="Multiply (*)" on-click="on_op_mul">×</button>
-
-                <button id="btn-4" class="key-btn" on-click="on_digit_4">4</button>
-                <button id="btn-5" class="key-btn" on-click="on_digit_5">5</button>
-                <button id="btn-6" class="key-btn" on-click="on_digit_6">6</button>
-                <button id="btn-sub" class="key-btn key-op" tooltip="Subtract (-)" on-click="on_op_sub">−</button>
-
-                <button id="btn-1" class="key-btn" on-click="on_digit_1">1</button>
-                <button id="btn-2" class="key-btn" on-click="on_digit_2">2</button>
-                <button id="btn-3" class="key-btn" on-click="on_digit_3">3</button>
-                <button id="btn-add" class="key-btn key-op" tooltip="Add (+)" on-click="on_op_add">+</button>
-
-                <button id="btn-0" class="key-btn" on-click="on_digit_0">0</button>
-                <button id="btn-dot" class="key-btn" on-click="on_decimal">.</button>
-                <button id="btn-bs" class="key-btn key-util" tooltip="Backspace" on-click="on_backspace">←</button>
-                <button id="btn-eq" class="key-btn suggested key-eq" tooltip="Equals (Enter)" on-click="on_equals">=</button>
-            </grid>
         </box>
     </overlay>
 </window>
