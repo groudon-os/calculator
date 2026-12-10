@@ -1807,5 +1807,11 @@ function on_key(key, mods)
     end
 end
 
+-- Sync initial system theme at startup so #error-bar styles cleanly in Dark mode
+local init_info = ui_sys_info()
+if init_info ~= nil and init_info.theme ~= nil then
+    on_appearance_changed(init_info.theme, init_info.accent, init_info.scale_q16)
+end
+
 -- Auto-focus expression entry at startup
 ui_focus("expr-entry")
